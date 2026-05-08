@@ -1,0 +1,115 @@
+[
+  {
+    "title": "快速上手",
+    "library": "IMLib",
+    "platform": "Web",
+    "keywords": [
+      "IMLib",
+      "快速上手",
+      "Web"
+    ],
+    "url": "https://docs.rongcloud.cn/web-imlib/quickstart"
+  },
+  {
+    "title": "导入 SDK",
+    "library": "IMLib",
+    "platform": "Web",
+    "keywords": [
+      "导入 SDK"
+    ],
+    "url": "https://docs.rongcloud.cn/web-imlib/import"
+  },
+  {
+    "title": "适配 Electron 方案",
+    "library": "IMLib",
+    "platform": "Web",
+    "keywords": [
+      "适配 Electron 方案"
+    ],
+    "url": "https://docs.rongcloud.cn/web-imlib/electron/integration"
+  },
+  {
+    "title": "初始化",
+    "library": "IMLib",
+    "platform": "Web",
+    "keywords": [
+      "IMLib",
+      "初始化",
+      "Web"
+    ],
+    "url": "https://docs.rongcloud.cn/web-imlib/init"
+  },
+  {
+    "title": "事件监听",
+    "library": "IMLib",
+    "platform": "Web",
+    "keywords": [
+      "事件监听"
+    ],
+    "url": "https://docs.rongcloud.cn/web-imlib/listener"
+  },
+  {
+    "title": "连接相关",
+    "library": "IMLib",
+    "platform": "Web",
+    "children": [
+      {
+        "title": "连接",
+        "library": "IMLib",
+        "platform": "Web",
+        "keywords": [
+          "前置条件",
+          "连接"
+        ],
+        "url": "https://docs.rongcloud.cn/web-imlib/connection/connect"
+      },
+      {
+        "title": "监听连接状态",
+        "library": "IMLib",
+        "platform": "Web",
+        "keywords": [
+          "监听连接状态"
+        ],
+        "url": "https://docs.rongcloud.cn/web-imlib/connection/listener"
+      },
+      {
+        "title": "断开连接",
+        "library": "IMLib",
+        "platform": "Web",
+        "keywords": [
+          "断开连接",
+          "反初始化"
+        ],
+        "url": "https://docs.rongcloud.cn/web-imlib/connection/disconnect"
+      },
+      {
+        "title": "重连机制与重连互踢",
+        "library": "IMLib",
+        "platform": "Web",
+        "keywords": [
+          "重连机制",
+          "重连互踢"
+        ],
+        "url": "https://docs.rongcloud.cn/web-imlib/connection/reconnect-kick"
+      },
+      {
+        "title": "多端同时在线",
+        "library": "IMLib",
+        "platform": "Web",
+        "keywords": [
+          "多端同时在线"
+        ],
+        "url": "https://docs.rongcloud.cn/web-imlib/connection/multiple-platform"
+      },
+      {
+        "title": "多设备消息同步",
+        "library": "IMLib",
+        "platform": "Web",
+        "keywords": [
+          "多设备消息同步"
+        ],
+        "url": "https://docs.rongcloud.cn/web-imlib/connection/multiple-client-sync-config"
+      }
+    ]
+  }
+]

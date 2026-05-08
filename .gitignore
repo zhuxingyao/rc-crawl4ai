@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Crawl4AI 缓存
+.crawl4ai/
+
+# 输出目录 - 爬取生成的知识库文件
+kb_ai_optimized/
+kb_product/
+kb_*/
+
+# Claude Code 配置（可选，如果想共享配置可以注释掉）
+.claude/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# 临时文件
+*.tmp
+*.temp
