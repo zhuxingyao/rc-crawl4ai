@@ -22,6 +22,7 @@ def insert_section_metadata(markdown_content, base_url, json_keywords):
     lines = markdown_content.split('\n')
     new_lines = []
     h1_processed = False  # 标记是否已处理 # 标题
+    h1_title = ""  # 保存 # 标题内容
 
     for line in lines:
         # 检查是否是 # 标题（文档标题）
@@ -29,6 +30,7 @@ def insert_section_metadata(markdown_content, base_url, json_keywords):
             # 提取标题文本
             title_text = re.sub(r'^# ', '', line)
             title_text = re.sub(r'\[​\].*$', '', title_text).strip()
+            h1_title = title_text  # 保存 # 标题
 
             # 在 # 标题上方插入元数据
             new_lines.append("")  # 空行
@@ -46,11 +48,12 @@ def insert_section_metadata(markdown_content, base_url, json_keywords):
             # 生成章节 URL（带锚点）
             section_url = f"{base_url}#{section_title}"
 
-            # 生成 keywords：如果 JSON 有 keywords 就使用 JSON 的，否则使用标题
+            # 生成 keywords：如果 JSON 有 keywords 就使用 JSON 的，否则使用 "# 标题, ## 标题"
             if json_keywords:
                 keywords = ', '.join(json_keywords)
             else:
-                keywords = section_title
+                # 包含 # 标题，提供更好的上下文
+                keywords = f"{h1_title}, {section_title}" if h1_title else section_title
 
             # 在 ## 标题上方插入元数据（带空行）
             new_lines.append("")  # 空行
