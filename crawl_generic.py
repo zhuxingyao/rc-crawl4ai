@@ -55,8 +55,8 @@ def insert_section_metadata(markdown_content, base_url, json_keywords):
                 # 包含 # 标题，提供更好的上下文
                 keywords = f"{h1_title}, {section_title}" if h1_title else section_title
 
-            # 在 ## 标题上方插入元数据（带空行）
-            new_lines.append("")  # 空行
+            # 在 ## 标题上方插入元数据（带分段标记）
+            new_lines.append("===>BREAK")  # 分段标记
             new_lines.append(f"source_url: {section_url}")
             new_lines.append(f"keywords: {keywords}")
             new_lines.append(line)
