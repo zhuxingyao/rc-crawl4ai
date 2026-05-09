@@ -1,322 +1,249 @@
 [
   {
     "title": "功能介绍",
-    "library": "product",
+    "library": "产品概述",
     "platform": "即时通讯",
-    "keywords": [
-      "功能特性",
-      "高级与扩展功能",
-      "服务端",
-      "客户端",
-      "控制台",
-      "数据与隐私"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/realtime-chat/intro-chat",
     "children": [
       {
         "title": "基础功能",
-        "library": "product",
+        "library": "产品概述",
         "platform": "即时通讯",
-        "keywords": [
-          "单聊会话",
-          "群聊会话",
-          "超级群会话",
-          "聊天室会话"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/realtime-chat/intro-chat/im-feature-basic"
       },
       {
         "title": "IM 尊享版和 IM 旗舰版功能",
-        "library": "product",
+        "library": "产品概述",
         "platform": "即时通讯",
-        "keywords": [
-          "服务限制",
-          "功能清单",
-          "计费细则"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/realtime-chat/intro-chat/im-feature-advanced"
       }
     ]
   },
   {
     "title": "迁入融云",
-    "library": "product",
+    "library": "产品概述",
     "platform": "即时通讯",
-    "keywords": [
-      "迁移方式",
-      "迁移流程",
-      "迁移方案"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/realtime-chat/migration"
   },
   { 
     "title": "客户端集成",
-    "library": "product",
+    "library": "产品概述",
     "platform": "即时通讯",
     "children":[
       {
         "title": "集成 IMLib",
-        "library": "product",
+        "library": "产品概述",
         "platform": "即时通讯",
-        "keywords": [
-          "集成 IMLib"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/realtime-chat/client-setup/client-setup-imlib"
       },
       {
         "title": "集成 IMKit",
-        "library": "product",
+        "library": "产品概述",
         "platform": "即时通讯",
-        "keywords": [
-          "集成 IMKit"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/realtime-chat/client-setup/client-setup-imkit"
       }
     ]
   },
   {
     "title": "服务介绍",
-    "library": "product",
+    "library": "产品概述",
     "platform": "会议+直播",
-    "keywords": [
-      "支持的平台",
-      "用例",
-      "主要特点",
-      "服务端",
-      "客户端",
-      "控制台",
-      "数据与隐私"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/livestream-meeting/intro-rtc"
   },
   {
     "title": "客户端集成",
-    "library": "product",
+    "library": "产品概述",
     "platform": "会议 + 直播",
-    "keywords": [
-      "RTCLib SDK"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/livestream-meeting/client-setup"
   },
   {
     "title": "服务介绍",
-    "library": "product",
+    "library": "产品概述",
     "platform": "1v1 + 多人呼叫",
-    "keywords": [
-      "支持的平台",
-      "用例",
-      "服务端",
-      "客户端",
-      "控制台",
-      "数据与隐私"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/calls/intro-calls"
   },
   {
     "title": "开发指导",
-    "library": "product",
+    "library": "产品概述",
     "platform": "1v1 + 多人呼叫",
-    "keywords": [
-      "开通服务",
-      "呼叫流程",
-      "客户端",
-      "服务端",
-      "关键概念"
-    ],
-    "url": "https://docs.rongcloud.cn/guides/calls/intro-calls"
+    "keywords": [],
+    "url": "https://docs.rongcloud.cn/guides/calls/getting-started"
   },
   {
     "title": "客户端集成",
-    "library": "product",
+    "library": "产品概述",
     "platform": "1v1 + 多人呼叫",
-    "keywords": [
-      "CallLib SDK",
-      "CallPlus SDK"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/calls/client-setup"
   },
   {
     "title": "客户端 SDK",
-    "library": "product",
+    "library": "产品概述",
     "platform": "SDK 体系",
     "children": [
       {
         "title": "概述",
-        "library": "product",
+        "library": "产品概述",
         "platform": "SDK 体系",
-        "keywords": [
-          "即时通讯（IM）客户端 SDK",
-          "实时音视频（RTC）客户端 SDK",
-          "SDK 依赖关系"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/sdk-libraries/client-sdks/overview"
       },
       {
         "title": "IMKit",
-        "library": "product",
+        "library": "产品概述",
         "platform": "SDK 体系",
-        "keywords": [
-          "IMKit 架构示意图",
-          "IMKit 优势",
-          "适用场景",
-          "资源"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/sdk-libraries/client-sdks/imkit"
       },
       {
         "title": "IMLib",
-        "library": "product",
+        "library": "产品概述",
         "platform": "SDK 体系",
-        "keywords": [
-          "IMLib 优势",
-          "适用场景",
-          "资源"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/sdk-libraries/client-sdks/imlib"
       },
       {
         "title": "CallKit",
-        "library": "product",
+        "library": "产品概述",
         "platform": "SDK 体系",
-        "keywords": [
-          "CallKit 优势",
-          "适用场景",
-          "资源"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/sdk-libraries/client-sdks/callkit"
       },
       {
         "title": "CallLib",
-        "library": "product",
+        "library": "产品概述",
         "platform": "SDK 体系",
-        "keywords": [
-          "CallLib 优势",
-          "适用场景",
-          "资源"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/sdk-libraries/client-sdks/calllib"
       },
       {
         "title": "CallPlus",
-        "library": "product",
+        "library": "产品概述",
         "platform": "SDK 体系",
-        "keywords": [
-          "CallPlus 优势",
-          "适用场景",
-          "资源"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/sdk-libraries/client-sdks/callplus"
       },
       {
         "title": "RTCLib",
-        "library": "product",
+        "library": "产品概述",
         "platform": "SDK 体系",
-        "keywords": [
-          "RTCLib 优势",
-          "适用场景",
-          "资源"
-        ],
+        "keywords": [],
         "url": "https://docs.rongcloud.cn/guides/sdk-libraries/client-sdks/rtclib"
       }
     ]
   },
   { 
     "title": "服务端 SDK",
-    "library": "product",
+    "library": "产品概述",
     "platform": "SDK 体系",
-    "keywords": [
-      "服务端 SDK"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/sdk-libraries/server-sdks"
   },
   {
     "title": "IM 服务端集成概述",
-    "library": "product",
+    "library": "产品概述",
     "platform": "服务端集成",
-    "keywords": [
-      "核心概念"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/rest-apis/im-server-integration"
   },
   {
     "title": "RTC 服务端集成概述",
-    "library": "product",
+    "library": "产品概述",
     "platform": "服务端集成",
-    "keywords": [
-      "核心概念"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/rest-apis/rtc-server-integration"
   },
   {
     "title": "快速开始",
-    "library": "product",
+    "library": "产品概述",
     "platform": "控制台嵌入指南",
-    "keywords": [
-      "核心概念"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/imbedded-console/quick-start"
   },
   {
     "title": "准备工作",
-    "library": "product",
+    "library": "产品概述",
     "platform": "控制台嵌入指南",
-    "keywords": [
-      "核心概念"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/imbedded-console/prerequisites"
   },
   {
     "title": "获取访问令牌",
-    "library": "product",
+    "library": "产品概述",
     "platform": "控制台嵌入指南",
-    "keywords": [
-      "核心概念"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/imbedded-console/get-access-token"
   },
   {
     "title": "融云根证书系统更新指南",
-    "library": "product",
+    "library": "产品概述",
     "platform": "融云根证书系统更新指南",
-    "keywords": [
-      "融云根证书系统更新指南"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/upgrade-root-certificate"
   },
   {
     "title": "数据中心",
-    "library": "product",
+    "library": "产品概述",
     "platform": "数据中心",
-    "keywords": [
-      "数据中心"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/data-center"
   },
   {
     "title": "即时通讯术语表",
-    "library": "product",
+    "library": "产品概述",
     "platform": "术语表",
-    "keywords": [
-      "即时通讯术语表"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/glossary/imglossary"
   },
   {
     "title": "音视频术语表",
-    "library": "product",
+    "library": "产品概述",
     "platform": "术语表",
-    "keywords": [
-      "音视频术语表"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/glossary/rtcglossary"
   },
   {
     "title": "SDK 隐私政策",
-    "library": "product",
+    "library": "产品概述",
     "platform": "SDK 隐私政策",
-    "keywords": [
-      "隐私保护"
-    ],
+    "keywords": [],
     "url": "https://docs.rongcloud.cn/guides/privacy"
+  },
+  {
+    "title": "融云大模型 API 服务概述",
+    "library": "产品概述",
+    "platform": "融云大模型 API 服务",
+    "keywords": [],
+    "url": "https://docs.rongcloud.cn/ai-api"
+  },
+  {
+    "title": "可用模型列表",
+    "library": "产品概述",
+    "platform": "融云大模型 API 服务",
+    "keywords": [],
+    "url": "https://docs.rongcloud.cn/ai-api/supported-models"
+  },
+  {
+    "title": "AI 聊天助手",
+    "library": "产品概述",
+    "platform": " AI 聊天助手",
+    "keywords": [],
+    "url": "https://docs.rongcloud.cn/ai-assistant"
+  },
+  {
+    "title": "融云 MCP 概述",
+    "library": "产品概述",
+    "platform": " 融云 MCP",
+    "keywords": [],
+    "url": "https://docs.rongcloud.cn/mcp"
   }
 ]
