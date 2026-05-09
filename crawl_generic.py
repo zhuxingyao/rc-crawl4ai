@@ -2,19 +2,66 @@ import json
 import os
 import asyncio
 import argparse
+import re
 from pathlib import Path
 from crawl4ai import AsyncWebCrawler, CrawlerRunConfig
 
-# Front-matter 模板：专为 Agent/向量数据库 优化
-FRONT_MATTER_TEMPLATE = """---
-platform: {platform}
-library: {library}
-feature: {title}
-source: {url}
-keywords: [{keywords}]
----
 
-"""
+def insert_section_metadata(markdown_content, base_url, json_keywords):
+    """
+    在 # 标题和每个 ## 标题上方插入 source_url 和 keywords
+
+    Args:
+        markdown_content: Markdown 内容
+        base_url: 基础 URL
+        json_keywords: JSON 中的 keywords 列表
+
+    Returns:
+        处理后的 Markdown 内容
+    """
+    lines = markdown_content.split('\n')
+    new_lines = []
+    h1_processed = False  # 标记是否已处理 # 标题
+
+    for line in lines:
+        # 检查是否是 # 标题（文档标题）
+        if not h1_processed and re.match(r'^# [^#]', line):
+            # 提取标题文本
+            title_text = re.sub(r'^# ', '', line)
+            title_text = re.sub(r'\[​\].*$', '', title_text).strip()
+
+            # 在 # 标题上方插入元数据
+            new_lines.append("")  # 空行
+            new_lines.append(f"source_url: {base_url}")
+            new_lines.append(f"keywords: {title_text}")
+            new_lines.append(line)
+            h1_processed = True
+
+        # 检查是否是 ## 标题（但不是 ###）
+        elif re.match(r'^## [^#]', line):
+            # 提取标题文本
+            section_title = re.sub(r'^## ', '', line)
+            section_title = re.sub(r'\[​\].*$', '', section_title).strip()
+
+            # 生成章节 URL（带锚点）
+            section_url = f"{base_url}#{section_title}"
+
+            # 生成 keywords：如果 JSON 有 keywords 就使用 JSON 的，否则使用标题
+            if json_keywords:
+                keywords = ', '.join(json_keywords)
+            else:
+                keywords = section_title
+
+            # 在 ## 标题上方插入元数据（带空行）
+            new_lines.append("")  # 空行
+            new_lines.append(f"source_url: {section_url}")
+            new_lines.append(f"keywords: {keywords}")
+            new_lines.append(line)
+        else:
+            new_lines.append(line)
+
+    return '\n'.join(new_lines)
+
 
 def flatten_tasks(data, parent_path=""):
     """
@@ -114,13 +161,14 @@ async def crawl_and_save(json_file, output_dir="kb_ai_optimized", css_selector="
                     fail_count += 1
                     continue
 
-                # 6. 构建存放目录
-                # 目录结构: output_dir/library/platform/
+                # 6. 在 # 和 ## 标题上方插入 source_url 和 keywords
+                markdown_content = insert_section_metadata(markdown_content, url, keywords)
+
+                # 7. 构建存放目录
                 save_dir = Path(output_dir) / library / platform
                 save_dir.mkdir(parents=True, exist_ok=True)
 
-                # 7. 文件名：使用父路径 + 标题，避免重名
-                # 例如: Web_连接相关_连接.md
+                # 8. 文件名：使用父路径 + 标题，避免重名
                 if parent_path:
                     file_name = f"{platform}_{parent_path.replace('/', '_')}_{title}.md"
                 else:
@@ -130,17 +178,8 @@ async def crawl_and_save(json_file, output_dir="kb_ai_optimized", css_selector="
                 file_name = file_name.replace("/", "_").replace("\\", "_").replace(":", "_")
                 file_path = save_dir / file_name
 
-                # 8. 组装并写入带 Metadata 的最终文件
-                keywords_str = ", ".join(keywords) if keywords else ""
-                front_matter = FRONT_MATTER_TEMPLATE.format(
-                    platform=platform,
-                    library=library,
-                    title=title,
-                    url=url,
-                    keywords=keywords_str
-                )
-
-                file_path.write_text(front_matter + markdown_content, encoding="utf-8")
+                # 9. 直接写入 Markdown 内容（不添加 front-matter）
+                file_path.write_text(markdown_content, encoding="utf-8")
 
                 print(f"    ✅ 成功保存: {file_path}\n")
                 success_count += 1
@@ -150,7 +189,7 @@ async def crawl_and_save(json_file, output_dir="kb_ai_optimized", css_selector="
                 fail_count += 1
                 continue
 
-    # 9. 输出统计信息
+    # 10. 输出统计信息
     print("=" * 60)
     print(f"✨ 爬取完成！")
     print(f"   成功: {success_count} 个")
@@ -214,3 +253,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
