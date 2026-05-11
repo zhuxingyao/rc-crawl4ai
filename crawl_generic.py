@@ -7,6 +7,81 @@ from pathlib import Path
 from crawl4ai import AsyncWebCrawler, CrawlerRunConfig
 
 
+def fix_table_format(markdown_content):
+    """
+    修复表格格式：
+    1. 检测 Markdown 表格（通过分隔行 ---|--- 识别）
+    2. 在表格首尾添加 ` 符号
+    3. 在每行前后添加 | 符号
+    4. 移除原始表格，只保留修复后的表格
+
+    Args:
+        markdown_content: Markdown 内容
+
+    Returns:
+        修复后的 Markdown 内容
+    """
+    lines = markdown_content.split('\n')
+    new_lines = []
+    i = 0
+
+    while i < len(lines):
+        line = lines[i]
+
+        # 检测表格分隔行（---|---）
+        if re.match(r'^[\s]*---[\s]*\|', line) or re.match(r'^[\s]*\|?[\s]*---', line):
+            # 找到表格的开始（向上查找表头）
+            table_start = i - 1
+            while table_start >= 0 and lines[table_start].strip() and '|' in lines[table_start]:
+                table_start -= 1
+            table_start += 1
+
+            # 找到表格的结束（向下查找数据行）
+            table_end = i + 1
+            while table_end < len(lines) and lines[table_end].strip() and '|' in lines[table_end]:
+                table_end += 1
+            table_end -= 1
+
+            # 移除之前添加的非表格行（从 new_lines 中移除原始表头）
+            # 检查 new_lines 的最后几行是否包含表头
+            lines_to_remove = i - table_start
+            if lines_to_remove > 0 and len(new_lines) >= lines_to_remove:
+                new_lines = new_lines[:-lines_to_remove]
+
+            # 提取表格内容并修复格式
+            table_lines = []
+            for j in range(table_start, table_end + 1):
+                table_line = lines[j].strip()
+
+                # 处理分隔行
+                if re.match(r'^[\s]*---', table_line):
+                    if not table_line.startswith('|'):
+                        table_line = '|' + table_line
+                    if not table_line.endswith('|'):
+                        table_line = table_line + '|'
+                # 处理表头和数据行
+                else:
+                    if not table_line.startswith('|'):
+                        table_line = '| ' + table_line
+                    if not table_line.endswith('|'):
+                        table_line = table_line + ' |'
+
+                table_lines.append(table_line)
+
+            # 在表格首尾添加 ` 符号
+            new_lines.append('`' + table_lines[0])
+            new_lines.extend(table_lines[1:])
+            new_lines.append('`')
+
+            # 跳过已处理的表格行
+            i = table_end + 1
+        else:
+            new_lines.append(line)
+            i += 1
+
+    return '\n'.join(new_lines)
+
+
 def insert_section_metadata(markdown_content, base_url, json_keywords):
     """
     在 # 标题和每个 ## 标题上方插入 source_url 和 keywords
@@ -164,7 +239,10 @@ async def crawl_and_save(json_file, output_dir="kb_ai_optimized", css_selector="
                     fail_count += 1
                     continue
 
-                # 6. 在 # 和 ## 标题上方插入 source_url 和 keywords
+                # 6. 修复表格格式（在每行前后添加 | 符号）
+                markdown_content = fix_table_format(markdown_content)
+
+                # 7. 在 # 和 ## 标题上方插入 source_url 和 keywords
                 markdown_content = insert_section_metadata(markdown_content, url, keywords)
 
                 # 7. 构建存放目录
