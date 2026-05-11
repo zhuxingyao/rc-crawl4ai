@@ -82,6 +82,26 @@ def fix_table_format(markdown_content):
     return '\n'.join(new_lines)
 
 
+def fix_heading_links(markdown_content):
+    """
+    修复标题中的超链接格式，使其能被 Coze 识别
+
+    将 ## 标题[​](url) 转换为 ## 标题 [​]\(url\)
+
+    Args:
+        markdown_content: Markdown 内容
+
+    Returns:
+        修复后的 Markdown 内容
+    """
+    # 匹配标题中的超链接：## 标题[​](url "title")
+    # 转换为：## 标题 [​]\(url "title"\)
+    pattern = r'(^#{1,6}\s+.+?)(\[​\])\((https?://[^\)]+)\)'
+    replacement = r'\1 \2\\(\3\\)'
+
+    return re.sub(pattern, replacement, markdown_content, flags=re.MULTILINE)
+
+
 def insert_section_metadata(markdown_content, base_url, json_keywords):
     """
     在 # 标题和每个 ## 标题上方插入 source_url 和 keywords
@@ -242,7 +262,10 @@ async def crawl_and_save(json_file, output_dir="kb_ai_optimized", css_selector="
                 # 6. 修复表格格式（在每行前后添加 | 符号）
                 markdown_content = fix_table_format(markdown_content)
 
-                # 7. 在 # 和 ## 标题上方插入 source_url 和 keywords
+                # 7. 修复标题中的超链接格式（使 Coze 能够识别）
+                markdown_content = fix_heading_links(markdown_content)
+
+                # 8. 在 # 和 ## 标题上方插入 source_url 和 keywords
                 markdown_content = insert_section_metadata(markdown_content, url, keywords)
 
                 # 7. 构建存放目录
